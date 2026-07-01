@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indexer-agent"
+version = "0.1.0"
+description = "AI-curated knowledge bank with vector + graph storage and MCP endpoint"
+requires-python = ">=3.11"
+# Install with uv: uv pip install -e ".[dev]"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "qdrant-client>=1.12.0",
+    "kuzu>=0.7.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.0",
+    "sentence-transformers>=3.3.0",
+    "torch>=2.5.0",
+    "langchain-text-splitters>=0.3.0",
+    "pypdf>=5.1.0",
+    "python-docx>=1.1.2",
+    "docx2txt>=0.8",
+    "beautifulsoup4>=4.12.0",
+    "markdown>=3.7",
+    "httpx>=0.27.0",
+    "apscheduler>=3.11.0",
+    "structlog>=24.4.0",
+    "python-multipart>=0.0.17",
+]
+
+[project.optional-dependencies]
+# Use torch[metal] on Apple Silicon or torch[cuda] on NVIDIA GPUs if needed.
+# CPU-only PyTorch is installed by default.
+voyage = ["voyageai>=0.2.0"]
+cohere = ["cohere>=5.11.0"]
+ollama = ["ollama>=0.4.0"]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/indexer_agent"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
